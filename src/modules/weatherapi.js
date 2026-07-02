@@ -17,4 +17,12 @@ export class WeatherAPI {
 
     return null;
   }
+
+  static async getLocation(searchTerm) {
+    const forecastObj = await this.#fetchForecast(searchTerm);
+    const city = forecastObj["city_name"];
+    const country = forecastObj["country_code"];
+
+    return `${city}, ${country}`;
+  }
 }
