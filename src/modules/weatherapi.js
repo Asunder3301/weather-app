@@ -14,5 +14,7 @@ export class WeatherAPI {
     } catch (error) {
       console.log("Error fetching forecast: ", error);
     }
+
+    return null;
   }
 }
