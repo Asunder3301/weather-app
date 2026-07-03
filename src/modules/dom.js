@@ -16,4 +16,16 @@ export class ForecastRenderer {
       );
     });
   }
+
+  static #createDayColumn(day, temperature, description, wind) {
+    const column = document.createElement("div");
+    column.classList.add("day");
+
+    column.appendChild(ForecastRenderer.#createElement("h2", day));
+    column.appendChild(ForecastRenderer.#createElement("h1", temperature));
+    column.appendChild(ForecastRenderer.#createElement("p", description));
+    column.appendChild(ForecastRenderer.#createElement("p", wind));
+
+    return column;
+  }
 }
