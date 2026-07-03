@@ -28,4 +28,11 @@ export class ForecastRenderer {
 
     return column;
   }
+
+  static #createElement(elementType, text) {
+    const element = document.createElement(elementType);
+    element.textContent = text;
+
+    return element;
+  }
 }
