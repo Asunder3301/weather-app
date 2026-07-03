@@ -1,3 +1,6 @@
+import { format } from "date-fns";
+import { enUS } from "date-fns/locale";
+
 export class WeatherAPI {
   static async #fetchForecast(searchTerm) {
     try {
@@ -32,7 +35,7 @@ export class WeatherAPI {
     let dates = [];
 
     data.forEach((Obj) => {
-      dates.push(Obj.datetime);
+      dates.push(format(new Date(Obj.datetime), "EEE", { locale: enUS }));
     });
 
     return dates;
