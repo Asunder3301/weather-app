@@ -1,4 +1,5 @@
 import { format } from "date-fns";
+import { parseISO } from "date-fns";
 import { enUS } from "date-fns/locale";
 
 export class WeatherAPI {
@@ -35,7 +36,8 @@ export class WeatherAPI {
     let dates = [];
 
     data.forEach((Obj) => {
-      dates.push(format(new Date(Obj.datetime), "EEE", { locale: enUS }));
+      const localDate = parseISO(Obj.datetime, "yyyy-MM-dd", new Date());
+      dates.push(format(new Date(localDate), "EEE", { locale: enUS }));
     });
 
     return dates;
