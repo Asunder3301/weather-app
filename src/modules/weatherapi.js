@@ -25,4 +25,16 @@ export class WeatherAPI {
 
     return `${city}, ${country}`;
   }
+
+  static async getDates(searchTerm) {
+    const forecastObj = await this.#fetchForecast(searchTerm);
+    const data = forecastObj.data;
+    let dates = [];
+
+    data.forEach((Obj) => {
+      dates.push(Obj.datetime);
+    });
+
+    return dates;
+  }
 }
