@@ -66,4 +66,16 @@ export class WeatherAPI {
 
     return descs;
   }
+
+  static async getWinds(searchTerm) {
+    const forecastObj = await this.#fetchForecast(searchTerm);
+    const data = forecastObj.data;
+    const winds = [];
+
+    data.forEach((Obj) => {
+      winds.push(Obj["wind_spd"]);
+    });
+
+    return winds;
+  }
 }
