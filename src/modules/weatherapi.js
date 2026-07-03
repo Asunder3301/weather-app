@@ -54,4 +54,16 @@ export class WeatherAPI {
 
     return temps;
   }
+
+  static async getDescriptions(searchTerm) {
+    const forecastObj = await this.#fetchForecast(searchTerm);
+    const data = forecastObj.data;
+    const descs = [];
+
+    data.forEach((Obj) => {
+      descs.push(Obj.weather.description);
+    });
+
+    return descs;
+  }
 }
