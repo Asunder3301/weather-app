@@ -36,7 +36,7 @@ export class WeatherAPI {
     let dates = [];
 
     data.forEach((Obj) => {
-      const localDate = parseISO(Obj.datetime, "yyyy-MM-dd", new Date());
+      const localDate = parseISO(Obj["valid_date"], "yyyy-MM-dd", new Date());
       dates.push(format(new Date(localDate), "EEE", { locale: enUS }));
     });
 
