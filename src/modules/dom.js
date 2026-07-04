@@ -39,6 +39,18 @@ class ForecastRenderer {
   }
 }
 
-class Features {}
+class Features {
+  static render(containerId, units, location) {
+    const container = document.getElementById(containerId);
+    if (!container) {
+      throw new Error("Container not found");
+    }
+
+    container.appendChild(
+      Features.#createElement("button", `&deg;${units}`, "units")
+    );
+    container.appendChild(Features.#createElement("h2", location, "location"));
+  }
+}
 
 export { ForecastRenderer, Features };
