@@ -36,3 +36,10 @@ body {
   border-radius: 4.5rem;
   background-color: rgb(128, 128, 128);
 }
+
+#features {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 70%;
+}
