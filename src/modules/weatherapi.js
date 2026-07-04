@@ -9,6 +9,10 @@ export class WeatherAPI {
         `https://api.weatherbit.io/v2.0/forecast/daily?days=7&key=70fd83f3ecc44da98d7f9a5da2fc3b12&city=${searchTerm}`
       );
 
+      if (response.status === 204) {
+        alert("Enter location in City,State or City,Country format");
+        return;
+      }
       if (response.status !== 200) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
