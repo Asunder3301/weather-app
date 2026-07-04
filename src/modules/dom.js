@@ -17,14 +17,24 @@ class ForecastRenderer {
     });
   }
 
+  static rerenderTemps(elementClass, temps) {
+    const elements = document.getElementsByClassName(elementClass);
+
+    elements.forEach((element, index) => {
+      element.textContent = temps[index];
+    });
+  }
+
   static #createDayColumn(day, temperature, description, wind) {
     const column = document.createElement("div");
     column.classList.add("day");
 
     column.appendChild(ForecastRenderer.#createElement("h2", day));
-    column.appendChild(
-      ForecastRenderer.#createElement("h1", `${temperature}&deg;C`)
-    );
+
+    const temp = ForecastRenderer.#createElement("h1", `${temperature}&deg;C`);
+    temp.classList.add("temp");
+    column.appendChild(temp);
+
     column.appendChild(ForecastRenderer.#createElement("p", description));
     column.appendChild(ForecastRenderer.#createElement("p", `${wind}&#13223;`));
 
@@ -40,15 +50,16 @@ class ForecastRenderer {
 }
 
 class Features {
-  static render(containerId, units, location) {
+  static render(containerId, elementClass, temps, unit, location) {
     const container = document.getElementById(containerId);
     if (!container) {
       throw new Error("Container not found");
     }
 
-    container.appendChild(
-      Features.#createElement("button", `&deg;${units}`, "units")
-    );
+    const btn = Features.#createElement("button", `&deg;${unit}`, "units");
+    EventBinder.bindButtonClick(btn, elementClass, temps, unit);
+    container.appendChild(btn);
+
     container.appendChild(Features.#createElement("h2", location, "location"));
   }
 
