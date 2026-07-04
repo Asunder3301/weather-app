@@ -20,7 +20,7 @@ class ForecastRenderer {
   }
 
   static rerenderTemps(elementClass, temps) {
-    const elements = document.getElementsByClassName(elementClass);
+    const elements = document.querySelectorAll(elementClass);
 
     elements.forEach((element, index) => {
       element.textContent = temps[index];
