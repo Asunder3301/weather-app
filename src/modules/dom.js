@@ -1,4 +1,4 @@
-export class ForecastRenderer {
+class ForecastRenderer {
   static render(containerId, days, temps, descs, windArray) {
     const container = document.getElementById(containerId);
     if (!container) {
@@ -38,3 +38,7 @@ export class ForecastRenderer {
     return element;
   }
 }
+
+class Features {}
+
+export { ForecastRenderer, Features };
