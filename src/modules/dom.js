@@ -21,7 +21,6 @@ class ForecastRenderer {
 
   static rerenderTemps(elementClass, temps) {
     const elements = document.querySelectorAll(elementClass);
-
     elements.forEach((element, index) => {
       element.textContent = temps[index];
     });
@@ -33,6 +32,7 @@ class ForecastRenderer {
 
     column.appendChild(ForecastRenderer.#createElement("h2", day));
 
+    // Initial render always displays default Celsius format
     const temp = ForecastRenderer.#createElement("h1", `${temperature}C`);
     temp.classList.add("temp");
     column.appendChild(temp);
@@ -46,20 +46,20 @@ class ForecastRenderer {
   static #createElement(elementType, text) {
     const element = document.createElement(elementType);
     element.textContent = text;
-
     return element;
   }
 }
 
 class Features {
-  static render(containerId, elementClass, temps, unit, location) {
+  static render(containerId, elementClass, temps, state, location) {
     const container = document.getElementById(containerId);
     if (!container) {
       throw new Error("Container not found");
     }
 
-    const btn = Features.#createElement("button", unit, "units");
-    EventBinder.bindButtonClick(btn, elementClass, temps, unit);
+    // Label with current unit state
+    const btn = Features.#createElement("button", state.unit, "units");
+    EventBinder.bindButtonClick(btn, elementClass, temps, state);
     container.appendChild(btn);
 
     container.appendChild(Features.#createElement("h2", location, "location"));
@@ -69,16 +69,27 @@ class Features {
     const element = document.createElement(elementType);
     element.textContent = text;
     element.id = elementId;
-
     return element;
   }
 }
 
 class EventBinder {
-  static bindButtonClick(element, elementClass, temps, unit) {
+  static bindButtonClick(element, elementClass, temps, state) {
     element.addEventListener("click", () => {
-      const convertedTemps = Conversions.handleTemps(temps, unit);
+      //Get the converted strings
+      const convertedTemps = Conversions.handleTemps(temps, state.unit);
+
+      //Render them to the screen
       ForecastRenderer.rerenderTemps(elementClass, convertedTemps);
+
+      //Save raw numbers back into the temps array for the next click
+      convertedTemps.forEach((str, index) => {
+        temps[index] = parseFloat(str);
+      });
+
+      //Toggle state
+      state.unit = state.unit === "C" ? "F" : "C";
+      element.textContent = state.unit;
     });
   }
 }
