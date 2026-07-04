@@ -33,12 +33,12 @@ class ForecastRenderer {
 
     column.appendChild(ForecastRenderer.#createElement("h2", day));
 
-    const temp = ForecastRenderer.#createElement("h1", `${temperature}&deg;C`);
+    const temp = ForecastRenderer.#createElement("h1", `${temperature}C`);
     temp.classList.add("temp");
     column.appendChild(temp);
 
     column.appendChild(ForecastRenderer.#createElement("p", description));
-    column.appendChild(ForecastRenderer.#createElement("p", `${wind}&#13223;`));
+    column.appendChild(ForecastRenderer.#createElement("p", `${wind}m/s`));
 
     return column;
   }
@@ -58,7 +58,7 @@ class Features {
       throw new Error("Container not found");
     }
 
-    const btn = Features.#createElement("button", `&deg;${unit}`, "units");
+    const btn = Features.#createElement("button", unit, "units");
     EventBinder.bindButtonClick(btn, elementClass, temps, unit);
     container.appendChild(btn);
 
