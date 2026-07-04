@@ -51,6 +51,14 @@ class Features {
     );
     container.appendChild(Features.#createElement("h2", location, "location"));
   }
+
+  static #createElement(elementType, text, elementId) {
+    const element = document.createElement(elementType);
+    element.textContent = text;
+    element.id = elementId;
+
+    return element;
+  }
 }
 
 export { ForecastRenderer, Features };
