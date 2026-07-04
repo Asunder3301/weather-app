@@ -1,3 +1,5 @@
+import { Conversions } from "./conversions.js";
+
 class ForecastRenderer {
   static render(containerId, days, temps, descs, windArray) {
     const container = document.getElementById(containerId);
@@ -69,6 +71,15 @@ class Features {
     element.id = elementId;
 
     return element;
+  }
+}
+
+class EventBinder {
+  static bindButtonClick(element, elementClass, temps, unit) {
+    element.addEventListener("click", () => {
+      const convertedTemps = Conversions.handleTemps(temps, unit);
+      ForecastRenderer.rerenderTemps(elementClass, convertedTemps);
+    });
   }
 }
 
